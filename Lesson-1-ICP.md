@@ -12,10 +12,11 @@ The HTML-task was completed in class.
     * The id #log-icon was used for this element
 * Replace the Search Buttons with recently visited pages using flex boxes
   * Using the snipping tool, I isolated the recent pages from a new tab in my browser. I created a large flex container with two smaller flex containers each containing four images.
-    * The large container uses the .flex-container class to set the direction to columns, sets the positioning to center, and sets the width to 600px
-    * The smaller container uses the .flex-row class to set the direction to rows and the height to 100px
-    * The images each use the .flex-item class to set a margin to space out each item
-    * Each flex class uses the flex display, and justifies the content to space around.
+    * Classes:
+      * .flex-container: set the direction to columns, sets the positioning to center, and sets the width to 600px
+      * .flex-row: set the direction to rows and the height to 100px
+      * .flex-item: set a 20px margin to space out each item
+      * Each flex class uses the flex display, and justifies the content to space around.
 ***
 ### CSS-task part 2
 * Create a Tic-Tac-Toe grid using table elements
