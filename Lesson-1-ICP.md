@@ -29,6 +29,4 @@ The HTML-task was completed in class.
     * To remove the gaps in the table borders, the padding was set to 0 and the borders were collapsed.
     * The table was centered in the page using a div container with the main-content class.
     * The CSS from part 1 was reused to have the .main-content class available
-
-
-
+***
