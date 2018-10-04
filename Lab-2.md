@@ -59,3 +59,79 @@ After each selection, the `rows` array containing the `TileList`s is evaluated f
 
 If the characters match `gridSize` or there are no available moves left, the win/endGame condition is set which updates the display.
 ***
+## YouTube Search
+### Creating the Text Box and Button
+HTML components are created using bootstrap flex containers for responsiveness. Angular app, module, and controller tags extend functionality and allow event-driven functions.
+
+```js
+<div class="logowrapper">
+        <div id="logo" class="logo">
+            <div class="row justify-content-center">
+                <div class="d-flex">
+                    <div class="row justify-content-center" style="height: 100px;">
+                        <img class="d-flex" src="images/yt_logo_rgb_light.png" style="height: 100%; width: auto;"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="d-flex mt-3">
+                    <div class="row justify-content-center">
+                        <div id="buttons">
+                            <label> <input ng-model="query" value='cats' type="text"/>
+                                <button id="search-button" ng-click="search()">Search</button>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+```
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/search_bar.PNG)
+
+### Logic for Dynamic Creation of List
+
+```js
+<div class="border view overlay zoom z-depth-5 rounded m-3" ng-repeat="item in searchResult">
+            <div class="row">
+                <div class="col-sm-12 m-3">
+                    <div class="media"  ng-click="setVideo(item.id.videoId,item.snippet.title)">
+                        <img class="d-flex mr-3" src="{{item.snippet.thumbnails.medium.url}}"/>
+                        <div class="media-body mr-3">
+                            <h5 class="mt-0 font-weight-bold">{{item.snippet.title}}</h5>
+                            {{item.snippet.description}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+```
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/search_results.PNG)
+
+
+### Modal Player 
+
+```js
+ <!-- Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="videoModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">{{title}}</h5>
+                    <button type="button" ng-click="closeModal" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <iframe id="YouTubeVideo" width="100%" height="315" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+```
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/modal_player.PNG)
+
+### Styling
+
