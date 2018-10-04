@@ -64,65 +64,80 @@ If the characters match `gridSize` or there are no available moves left, the win
 HTML components are created using bootstrap flex containers for responsiveness. Angular app, module, and controller tags extend functionality and allow event-driven functions.
 
 ```js
-<div class="logowrapper">
-        <div id="logo" class="logo">
-            <div class="row justify-content-center">
-                <div class="d-flex">
-                    <div class="row justify-content-center" style="height: 100px;">
-                        <img class="d-flex" src="images/yt_logo_rgb_light.png" style="height: 100%; width: auto;"/>
-                    </div>
+<!-- Set a container to act as the top search bar, and hero shot -->
+    <div id="logo" class="logo">
+        <div class="row justify-content-center">
+            <div class="d-flex">
+                <div class="row justify-content-center" style="height: 100px;">
+                    <!-- When using the YouTube logo, one must be careful not to distort the image -->
+                    <img class="d-flex" src="images/yt_logo_rgb_light.png" style="height: 100%; width: auto;"/>
                 </div>
             </div>
-            <div class="row justify-content-center">
-                <div class="d-flex mt-3">
-                    <div class="row justify-content-center">
-                        <div id="buttons">
-                            <label> <input ng-model="query" value='cats' type="text"/>
-                                <button id="search-button" ng-click="search()">Search</button>
-                            </label>
-                        </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="d-flex mt-3">
+                <div class="row justify-content-center">
+                    <div id="buttons" class="md-form">
+                        <label for="searchBar">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                        </label>
+                        <!-- Set the input equal to the angular object query to process the search -->
+                        <input  id="searchBar" ng-model="query" value='cats' type="text"/>
+                        <!-- On click, start the search function to return the top 20 matches -->
+                        <button id="search-button" ng-click="search()">Search</button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 ```
-![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/search_bar.PNG)
+When the page loads, the YouTube logo and the search input are displayed in the center of the page.
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/search_bar.png)
 
 ### Logic for Dynamic Creation of List
-
+The next block of code dynamically displays results from the `search()` function.
 ```js
-<div class="border view overlay zoom z-depth-5 rounded m-3" ng-repeat="item in searchResult">
-            <div class="row">
-                <div class="col-sm-12 m-3">
-                    <div class="media"  ng-click="setVideo(item.id.videoId,item.snippet.title)">
-                        <img class="d-flex mr-3" src="{{item.snippet.thumbnails.medium.url}}"/>
-                        <div class="media-body mr-3">
-                            <h5 class="mt-0 font-weight-bold">{{item.snippet.title}}</h5>
-                            {{item.snippet.description}}
-                        </div>
+<div class="row" id="search-container" >
+    <!-- Using the items found in search result, create an equal number of this section -->
+    <div class="border view overlay zoom z-depth-5 rounded m-3" ng-repeat="item in searchResult">
+        <div class="row">
+            <div class="col-sm-12 m-3">
+                <!-- Call the setVideo function with the videoID and title to be displayed in the modal -->
+                <div class="media"  ng-click="setVideo(item.id.videoId,item.snippet.title)">
+                    <!-- Pull the thumbnail from the JSON and display it -->
+                    <img class="d-flex mr-3" src="{{item.snippet.thumbnails.medium.url}}" />
+                    <div class="media-body mr-3">
+                        <h5 class="mt-0 font-weight-bold">{{item.snippet.title}}</h5>
+                        {{item.snippet.description}}
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+</div>
 ```
-![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/search_results.PNG)
+When the user clicks the search button, the JSON objects in the response populate the `search-container` with a thumbnail, title, and description.
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/search_results.png)
 
 
 ### Modal Player 
-
+Each item in the `search-container` acts as a button. When clicked, this launches a modal which pops up to play the selected video.
 ```js
- <!-- Modal -->
+  <!-- Modal -->
+    <!-- Pops up when an item is clicked and plays the selected YouTube video -->
     <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="videoModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
+                    <!-- Get the video title from the controller to use as the modal-title -->
                     <h5 class="modal-title" id="videoModalLabel">{{title}}</h5>
-                    <button type="button" ng-click="closeModal" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" ng-click="closeModal()" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
+                <!-- The YouTube iframe is altered using jQuery -->
                 <div class="modal-body">
                     <iframe id="YouTubeVideo" width="100%" height="315" frameborder="0" allowfullscreen></iframe>
                 </div>
@@ -130,8 +145,31 @@ HTML components are created using bootstrap flex containers for responsiveness. 
         </div>
     </div>
 ```
+The modal pops up in front of the list, which fades while the modal is open. When the modal is closed, the video stops playing.
 
-![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/modal_player.PNG)
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/Documentation/Images/modal_player.png)
 
-### Styling
-
+### Angular Http request logic
+In the `search.js` file, the search function handles the click event, creates an http request, and stores the resulting JSON objects. The `ng-repeat` in the search container uses the JSON results to create the displayed list of YouTube videos. This application uses an API key and returns the top 20 results. By using an API key, the user does not need to use a Google sign-in to search the YouTube API.
+```
+$scope.search = function () {
+            console.log("search clicked");
+            let q = $scope.query; //get the search term from the input field
+            if (q != null && q !== "") { //check if there is input in the field to search
+                let handler = $http.get(url + "search?" +  //build the API call
+                    "part=" + "snippet" +
+                    "&q=" + $scope.query +
+                    "&type=" + "" +
+                    "&key=" + apiKey +
+                    "&maxResults=" + "20");
+                handler.success(function (response) { //if the call was successful
+                    $scope.transit(); //remove the hero shot elements to move the logo and search to the top of the page
+                    console.log(response);
+                    $scope.searchResult = response.items; //store the items section of the returned JSON for ng-repeat
+                });
+                handler.error(function (response) {
+                    alert("There was some error processing your request.")
+                });
+            }
+        };
+```
