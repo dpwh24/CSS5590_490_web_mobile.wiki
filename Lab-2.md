@@ -173,3 +173,7 @@ $scope.search = function () {
             }
         };
 ```
+## Discussion
+This project created opportunities to implement a variety of web technologies in a real-world style application. The skills, tools, and coding practices used in this project are high-leverage fundamentals for professional web developers.
+## Conclusion
+This project was engaging, the problem was aligned to professional demands, and the challenge to incorporate a range of technologies made the task rigorous.
