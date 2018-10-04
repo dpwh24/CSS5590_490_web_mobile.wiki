@@ -63,7 +63,7 @@ If the characters match `gridSize` or there are no available moves left, the win
 ### Creating the Text Box and Button
 HTML components are created using bootstrap flex containers for responsiveness. Angular app, module, and controller tags extend functionality and allow event-driven functions.
 
-```js
+```html
 <!-- Set a container to act as the top search bar, and hero shot -->
     <div id="logo" class="logo">
         <div class="row justify-content-center">
@@ -96,7 +96,7 @@ When the page loads, the YouTube logo and the search input are displayed in the 
 
 ### Logic for Dynamic Creation of List
 The next block of code dynamically displays results from the `search()` function.
-```js
+```html
 <div class="row" id="search-container" >
     <!-- Using the items found in search result, create an equal number of this section -->
     <div class="border view overlay zoom z-depth-5 rounded m-3" ng-repeat="item in searchResult">
@@ -123,7 +123,7 @@ When the user clicks the search button, the JSON objects in the response populat
 
 ### Modal Player 
 Each item in the `search-container` acts as a button. When clicked, this launches a modal which pops up to play the selected video.
-```js
+```html
   <!-- Modal -->
     <!-- Pops up when an item is clicked and plays the selected YouTube video -->
     <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="videoModalLabel"
@@ -151,7 +151,7 @@ The modal pops up in front of the list, which fades while the modal is open. Whe
 
 ### Angular Http request logic
 In the `search.js` file, the search function handles the click event, creates an http request, and stores the resulting JSON objects. The `ng-repeat` in the search container uses the JSON results to create the displayed list of YouTube videos. This application uses an API key and returns the top 20 results. By using an API key, the user does not need to use a Google sign-in to search the YouTube API.
-```
+```js
 $scope.search = function () {
             console.log("search clicked");
             let q = $scope.query; //get the search term from the input field
