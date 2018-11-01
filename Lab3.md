@@ -193,3 +193,41 @@ The dynamic information is contained within a media div. The channel thumbnail i
 * [Lab2 - YouTube](https://github.com/Viral1101/CSS5590_490_web_mobile/tree/master/Lab2/YouTube)
 * [Tomomi Imura (@girlie_mac) - Bubble Chart with D3](https://codepen.io/girliemac/pen/cDfmb)
 * [Déborah Mesquita - Reusable bubble chart](https://bl.ocks.org/dmesquita/37d8efdb3d854db8469af4679b8f984a)
+
+***
+## Social Login
+### Plan
+While each platform is unique, the general procedures for implementing social login are similar.
+1. Set up repositories specific to the social platform.
+2. Register on the social platform as a developer and register the app in development.
+3. Add the SDK to the app manifest.
+4. Add the appropriate button from the SDK.
+5. Add appropriate code to initialize the SDK and handle the button being clicked.
+
+### Layout
+For the login activity, a constraint layout was used to display the multiple login buttons:
+
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/490_Mobile_Lab3/screencaptures/loginactivity.PNG)
+
+After login, the user is redirected to an activity that displays user profile details. This activity uses a relative layout, as well as scroll view to allow for possible expansion of types of profile data that may be displayed:
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/490_Mobile_Lab3/screencaptures/profiledetails.PNG)
+
+
+### Implementing the Social Login
+
+In order to utilize the social login functions, a number of libraries must be imported, as needed, for each social media platform:
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/490_Mobile_Lab3/screencaptures/socialimports.PNG)
+
+
+Each login button has different parameters for implementation, but each is instantiated from the appropriate SDK in similar fashion. Facebook uses a `registerCallback` method, Google uses `setOnClickListener`, and Twitter needs `setCallback`.
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/490_Mobile_Lab3/screencaptures/social%20buttons.PNG)
+      
+
+Upon login success, an `Intent` is used to send the user to the aforementioned `profile details` screen.
+
+![](https://github.com/Viral1101/CSS5590_490_web_mobile/blob/master/490_Mobile_Lab3/screencaptures/handleresult.PNG)
+
