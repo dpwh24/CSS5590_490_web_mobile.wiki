@@ -25,3 +25,7 @@ Explain the given source code, and add requested functions.
 * The second RecyclerView makes use of the JoinRecyclerViewCursorAdapter
 ### JoinRecyclerViewCursorAdapter
 * Same premise as the RecyclerViewCursorAdapter except the query combines the information for both the employee and the employer
+***
+## SQLLite Add functions
+### Delete employee or employer
+### Update employee details
