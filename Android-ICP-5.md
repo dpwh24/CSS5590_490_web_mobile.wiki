@@ -17,6 +17,7 @@ Explain the given source code, and add requested functions.
     * Takes the values in the form's fields to search the database for similar employers
     * Builds the query using constant values set in the DBContract class in conjunction with the form field values
     * Passes the query to the RecylcerViewCursorAdapter to process the results
+    * Uses the cursor to store the _id of the item if there is only one item in the list
 ### RecyclerViewCursorAdapter
 * Processes the database query in the context of a RecyclerView
   * Returned rows are processed into individual list items
@@ -28,4 +29,14 @@ Explain the given source code, and add requested functions.
 ***
 ## SQLLite Add functions
 ### Delete employee or employer
+* Added Delete button tied to the deleteFromDB function.
+* deleteFromDB()
+  * Uses the rowID set by the search function when only 1 item is in the list to delete the item matching that _id
 ### Update employee details
+* Added Update button tied to the updateDB function.
+* updateDB()
+  * Uses the same structure as the save function
+  * Updates the row in the database using rowID instead of inserting into the table
+### SampleDBContract
+* Query to return Employee details joined to Employer details was rewritten to correct ambiguity between the employee._id and the employer._id
+  * The provided query created a conflict when referencing the _id column, it returned the contents of the Employer_id instead of the Employee_id as intended.
