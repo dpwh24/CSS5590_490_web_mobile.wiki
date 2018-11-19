@@ -40,3 +40,11 @@ Explain the given source code, and add requested functions.
 ### SampleDBContract
 * Query to return Employee details joined to Employer details was rewritten to correct ambiguity between the employee._id and the employer._id
   * The provided query created a conflict when referencing the _id column, it returned the contents of the Employer_id instead of the Employee_id as intended.
+***
+## Firebase
+### Welcome Activity
+* Directs the user to either the sign-up or sign-in page based on button selection
+### Sign up Activity
+* Creates a form for user input
+* Creates an instance of Firebase
+* Presents the user an option to add an image which triggers either a camera intent or a gallery intent
