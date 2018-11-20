@@ -48,3 +48,22 @@ Explain the given source code, and add requested functions.
 * Creates a form for user input
 * Creates an instance of Firebase
 * Presents the user an option to add an image which triggers either a camera intent or a gallery intent
+* Using auth, creates a new user using their email and password with a password length check (>= 6 chars)
+### Sign in Activity
+* Creates a FireBaseAuth instance
+* Creates a login form for user input to log in
+* The log in attempt checks the email for an @ sign, and the password is checked for length (> 4 chars)
+  * Redirects to the Home activity upon success
+* Offers buttons to redirect to the Sign up activity or Forgot Password activity if the user needs
+### Forgot Password Activity
+* Creates a FireBaseAuth instance
+* Using auth, sends a password recovery email if it matches the database
+### Home Activity
+* Gets the Firebase Database instance
+  * Loads in previous versions using a datasnapshot
+* Creates a form for the user to enter their name and phone number to store in the database
+  * If the display text area is empty, creates a new User object and displays the information
+  * If the display text area contains information, that database entry is updated with the new information.
+*** Firebase add function
+### Logout
+* Added a button to the Home activity tied to the logout function
